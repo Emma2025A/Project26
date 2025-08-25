@@ -1,0 +1,132 @@
+<html>
+<head>
+    <title>Loop Visualizer</title>
+    <style>
+        body{ 
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-image: url("https://miro.medium.com/v2/resize:fit:3840/1*3l_gNnYqeGpwNUoQEYGM9w.jpeg"); 
+        }
+        #output{
+            background: #f0f0f0; 
+            padding: 15px; margin: 20px; 
+        }
+    </style>
+</head>
+<body>
+    <h2>Loop Visualizer</h2>
+    Loop Type: 
+    <select id="loopType">
+        <option value="for">FOR Loop</option>
+        <option value="while">WHILE Loop</option>
+        <option value="foreach">FOR EACH Loop</option>
+    </select>
+    <br><br>
+    Number 1: <input type="number" id="num1" value="1" min="1" max="10">
+    Number 2: <input type="number" id="num2" value="5" min="1" max="10">
+    <br><br>
+    <button onclick="showLoop()">Show Loop</button>
+    <br><br>
+    <div id="output">Click "Show Loop" to see the code!</div><br><br>
+    <button onclick="showLoop()">Show Loop</button>
+    <button onclick="startCountdown()">Start Countdown</button>
+    <br><br>
+    <div id="output">Click "Show Loop" to see the code!</div>
+
+    <script>
+        function startCountdown() {
+      let i = 10;
+      const countdown = setInterval(() => {
+        if (i > 0) {
+          alert("Welcome. This message will destruct in " + i + " seconds");
+          i--;
+        } else {
+          clearInterval(countdown);
+          alert("Boom! 💥");
+        }
+      }, 1000);
+    }
+        function showLoop() {
+            let loopType = document.getElementById('loopType').value;
+            let num1 = parseInt(document.getElementById('num1').value);
+            let num2 = parseInt(document.getElementById('num2').value);
+            let output = "";
+            if (loopType === 'for') {
+                output += `for (i = ${num1}; i <= ${num2}; i++) {<br>`;
+                for (let i = num1; i <= num2; i++) {
+                    output += `&nbsp;&nbsp;loop number: ${i}<br>`;
+                }
+                output += `}`;
+            } else if (loopType === 'while') {
+                output += `i = ${num1}<br>`;
+                output += `while (i <= ${num2}) {<br>`;
+                for (let i = num1; i <= num2; i++) {
+                    output += `&nbsp;&nbsp;loop number: ${i}<br>`;
+                    if (i < num2) {
+                        output += `&nbsp;&nbsp;i = i + 1<br>`;
+                    }
+                }
+                output += `}`;
+            } else if (loopType === 'foreach') {
+                let items = [];
+                for (let i = num1; i <= num2; i++) {
+                    items.push(i);
+                }
+                output += `items = [${items.join(', ')}]<br>`;
+                output += `for each item in items {<br>`;
+                items.forEach((item) => {
+                    output += `&nbsp;&nbsp;loop number: ${item}<br>`;
+                });
+                output += `}`;
+            }
+            document.getElementById('output').innerHTML = output;
+        }
+    </script>
+    <p>Is the value a equal to x?</p>
+    <p id="prob1"></p><br>
+    <p>Is the value b equal to x?</p>
+    <p id="prob2"></p><br>
+    <p>Is the value c equal to x?</p>
+    <p id="prob3"></p><br>
+    <p>Is the value d equal to x?</p>
+    <p id="prob4"></p><br>
+    <p>Is the value e equal to x?</p>
+    <p id="prob5"></p><br>
+    <p>Can you guess what x is equal to?</p>
+    <input type="number" id="numbers" placeholder="Guess the number from 1-100...">
+    <button onclick="numbery()">Press to check guess</button>
+    <p id="result"></p>
+    <audio id="clapSound" src="https://www.soundjay.com/human/applause-8.mp3"></audio>
+    <script>
+        const a=50;
+        const b=60;
+        const c=40;
+        const d=null;
+        const e=50;
+        const x=50;
+        document.getElementById("prob1").innerHTML=(a==x) + "<br>";
+        document.getElementById("prob2").innerHTML=(b==x) + "<br>";
+        document.getElementById("prob3").innerHTML=(c==x) + "<br>";
+        document.getElementById("prob4").innerHTML=(d==x) + "<br>";
+        document.getElementById("prob5").innerHTML=(e==x) + "<br>";
+        function numbery(){
+            let guess = parseInt(document.getElementById("numbers").value);
+            if (guess===x) {
+                document.getElementById("result").innerHTML="🎉 Correct! x = " + x;
+                let clap = document.getElementById("clapSound");
+                clap.play();
+            }
+            else {
+                document.getElementById("result").innerHTML="❌ Wrong guess. Try again!";
+            }
+        }
+    </script>
+    If you guess it correctly, you will hear a clap sound.<br>
+    <h1>Thank you for viewing my content.</h1>
+    <script>
+        for (let i = 0; i < 4; i++) {
+            document.body.innerHTML += "<h1>E M M A!!!</h1>";
+        }
+    </script>
+</body>
+</html>

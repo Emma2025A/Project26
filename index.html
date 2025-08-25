@@ -1,0 +1,132 @@
+<html>
+<head>
+    <title>Loops and variable types in JS</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+            background: #f8f9fa; 
+            color: #333; 
+            max-width: 800px; 
+            margin: 0 auto;
+        }
+        h1 { 
+            color: #2c3e50; 
+            text-align: center; 
+            margin-bottom: 30px; 
+        }
+        .section { 
+            background: white; 
+            padding: 25px; 
+            margin: 20px 0; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+        }
+        button { 
+            padding: 10px 18px; 
+            margin: 5px; 
+            background: #3498db; 
+            color: white; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-size: 14px; 
+        }
+        button:hover { 
+            background: #2980b9; 
+        }
+        input, select { 
+            padding: 8px; 
+            margin: 5px; 
+            border: 1px solid #ddd; 
+            border-radius: 4px; 
+        }
+        #result { 
+            background: #f8f9fa; 
+            padding: 20px; 
+            border-radius: 6px; 
+            margin: 15px 0; 
+            min-height: 50px; 
+            border-left: 4px solid #3498db; 
+        }
+        .clear-btn { 
+            position: fixed; 
+            bottom: 20px; 
+            right: 20px; 
+            background: #e74c3c; 
+            padding: 12px 20px; 
+        }
+        .clear-btn:hover { 
+            background: #c0392b; 
+        }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <h3>Age Analysis</h3>
+        <input type="number" id="ageInput" value="25" min="1" max="120" placeholder="Enter age">
+        <button onclick="checkAge()">Analyze Age</button>
+    </div>
+    <div class="section">
+        <h3>Time Assessment</h3>
+        <input type="number" id="timeNum1" value="12" min="0" max="23"> - <input type="number" id="timeNum2" value="18" min="0" max="23">
+        <button onclick="checkTimeRange()">Check Time Range</button>
+    </div>
+    <div class="section">
+        <h3>Brain Damage Questions (JavaScript)</h3>
+        <button onclick="askQuestion('Does JavaScript have classes?', true)">Does JS have classes?</button>
+        <button onclick="askQuestion('Is let the same as var and const?', false)">Is let the same as var and const?</button>
+        <button onclick="askQuestion('Does null mean undefined?', false)">Does null mean undefined?</button>
+        <button onclick="randomFunFact()" style="width: 658px;">Random Fact</button>
+    </div>
+    <div class="section">
+        <h3>Code Examples</h3>
+        <button onclick="showSimpleCode()">Show Simple Code</button>
+    </div>
+    <div id="result">
+        Select an option above to begin analysis.
+    </div>
+    <button class="clear-btn" onclick="location.reload()">Clear & Reset</button>
+    <script>
+        function checkAge() {
+            let age = parseInt(document.getElementById("ageInput").value);
+            let text = `Age Analysis: ${age} years<br><br>`;
+            if (age < 13) text += "Category: Child<br>";
+            else if (age < 20) text += "Category: Teenager<br>";
+            else if (age < 65) text += "Category: Adult<br>";
+            else text += "Category: Senior<br>";
+            text += `Days lived: approximately ${age * 365}`;
+            document.getElementById("result").innerHTML = text;
+        }
+        function checkTimeRange() {
+            let time1 = parseInt(document.getElementById("timeNum1").value);
+            let time2 = parseInt(document.getElementById("timeNum2").value);
+            let currentHour = new Date().getHours();
+            let isInRange = currentHour >= time1 && currentHour <= time2;
+            let result = isInRange ? "True" : "False";
+            document.getElementById("result").innerHTML = `Time Range: ${time1} - ${time2}<br>Current: ${currentHour}:00<br>In Range: ${result}`;
+        }
+        function askQuestion(question, answer) {
+            let result = answer ? "Correct" : "Incorrect";
+            document.getElementById("result").innerHTML = `Question: ${question}<br>Result: ${result}`;
+        }
+        function randomFunFact() {
+            const facts = [
+                "Javascipt is the most popular programming language.",
+                "In JavaScript, adding two empty arrays together gives you an empty string — not another array.",
+                "NaN is the only value that is not equal to itself",
+                "JavaScriptp has a typeof null bug that’s over 25 years old",
+            ];
+            let fact = facts[Math.floor(Math.random() * facts.length)];
+            document.getElementById("result").innerHTML = `Fact: ${fact}`;
+        }
+        function showSimpleCode() {
+            let text = "Simple Code Examples:<br><br>";
+            text += "Variable: let x = 5<br>";
+            text += "Loop: for(i=1; i<=3; i++)<br>";
+            text += "Array: [1, 2, 3]<br>";
+            document.getElementById("result").innerHTML = text;
+        }
+    </script>
+</body>
+</html>
